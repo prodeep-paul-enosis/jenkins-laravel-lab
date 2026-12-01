@@ -1,90 +1,45 @@
 
 pipeline {
-    agent {
-        label 'docker-agent'
-    }
-
-    parameters {
-        choice(
-            name: 'ENVIRONMENT',
-            choices: ['staging', 'production'],
-            description: 'Select deployment environment'
-        )
-    }
+    agent any
 
     stages {
+
         stage('Checkout') {
             steps {
-                echo 'Checking out source code'
-                git branch: 'main',
-                    url: 'https://github.com/prodeep-paul-enosis/jenkins-laravel-lab.git'
+                echo "Building branch: ${env.BRANCH_NAME}"
             }
         }
 
         stage('Build') {
             steps {
-                echo 'Building application...'
-                echo 'Running develop branch pipeline'
-                sh 'echo "Build completed successfully"'
-                sh 'echo "SCM Polling test - Jenkins detected a GitHub change"'
+                echo "Building Laravel application..."
             }
         }
 
-        stage('Test') {
-            steps {
-                echo 'Running tests...'
-                sh 'echo "Tests passed successfully"'
-            }
-        }
-
-        stage('Quality Checks') {
-            parallel {
-                stage('README Validation') {
-                    steps {
-                        sh 'test -f README.md'
-                        echo 'README validation passed'
-                    }
-                }
-
-                stage('Repository Validation') {
-                    steps {
-                        sh 'git status --short'
-                        echo 'Repository validation completed'
-                    }
-                }
-            }
-        }
-
-        stage('Production Verification') {
+        stage('Development Pipeline') {
             when {
-                expression {
-                    params.ENVIRONMENT == 'production'
-                }
+                branch 'develop'
             }
             steps {
-                echo 'Production verification completed'
+                echo "Running development-specific tasks"
+                echo "Environment: DEVELOPMENT"
             }
         }
 
-        stage('Deploy') {
+        stage('Production Pipeline') {
+            when {
+                branch 'main'
+            }
             steps {
-                echo "Deploying to ${params.ENVIRONMENT}"
-                sh 'echo "Deployment simulation successful"'
+                echo "Running production-specific tasks"
+                echo "Environment: PRODUCTION"
             }
         }
-    }
 
-    post {
-        success {
-            echo 'Pipeline completed successfully!'
-        }
-
-        failure {
-            echo 'Pipeline failed!'
-        }
-
-        always {
-            echo 'Pipeline execution finished.'
+        stage('Complete') {
+            steps {
+                echo "Pipeline completed for ${env.BRANCH_NAME}"
+            }
         }
     }
 }
