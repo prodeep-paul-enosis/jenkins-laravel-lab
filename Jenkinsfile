@@ -4,58 +4,30 @@ pipeline {
 
     stages {
 
-        stage('Checkout') {
+        stage('Branch Information') {
             steps {
-                echo "Building branch: ${env.BRANCH_NAME}"
+                echo "Current branch: ${env.BRANCH_NAME}"
+                echo "This is a feature branch."
             }
         }
 
         stage('Build') {
             steps {
-                echo "Building Laravel application..."
+                echo "Building feature..."
+                sh 'echo "Feature build successful"'
             }
         }
 
         stage('Test') {
             steps {
-                echo "Running tests..."
-                sh 'echo "Tests passed"'
-            }
-        }
-
-        stage('Deploy Development') {
-            when {
-                branch 'develop'
-            }
-            steps {
-                echo "Deploying to development..."
-                sh 'echo "Development deployment successful"'
-            }
-        }
-
-        stage('Production Approval') {
-            when {
-                branch 'main'
-            }
-            steps {
-                input message: 'Approve deployment to PRODUCTION?',
-                      ok: 'Approve Deployment'
-            }
-        }
-
-        stage('Deploy Production') {
-            when {
-                branch 'main'
-            }
-            steps {
-                echo "Deploying to production..."
-                sh 'echo "Production deployment successful"'
+                echo "Testing login feature..."
+                sh 'echo "Login feature tests passed"'
             }
         }
 
         stage('Complete') {
             steps {
-                echo "Pipeline completed for ${env.BRANCH_NAME}"
+                echo "Feature branch pipeline completed!"
             }
         }
     }
