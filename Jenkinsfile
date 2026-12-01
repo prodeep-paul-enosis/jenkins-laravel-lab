@@ -28,9 +28,18 @@ pipeline {
                 branch 'develop'
             }
             steps {
-                echo "Deploying to DEVELOPMENT server..."
-                sh 'echo "Target: development.example.com"'
+                echo "Deploying to development..."
                 sh 'echo "Development deployment successful"'
+            }
+        }
+
+        stage('Production Approval') {
+            when {
+                branch 'main'
+            }
+            steps {
+                input message: 'Approve deployment to PRODUCTION?',
+                      ok: 'Approve Deployment'
             }
         }
 
@@ -39,8 +48,7 @@ pipeline {
                 branch 'main'
             }
             steps {
-                echo "Deploying to PRODUCTION server..."
-                sh 'echo "Target: production.example.com"'
+                echo "Deploying to production..."
                 sh 'echo "Production deployment successful"'
             }
         }
