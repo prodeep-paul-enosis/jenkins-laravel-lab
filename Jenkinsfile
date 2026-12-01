@@ -24,6 +24,7 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Building application...'
+                echo 'Running develop branch pipeline'
                 sh 'echo "Build completed successfully"'
                 sh 'echo "SCM Polling test - Jenkins detected a GitHub change"'
             }
