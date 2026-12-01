@@ -2,6 +2,10 @@
 pipeline {
     agent any
 
+    environment {
+        APP_NAME = 'Laravel Application'
+    }
+
     stages {
 
         stage('Checkout') {
@@ -10,29 +14,28 @@ pipeline {
             }
         }
 
+        stage('Configure Environment') {
+            steps {
+                script {
+                    if (env.BRANCH_NAME == 'main') {
+                        env.APP_ENVIRONMENT = 'production'
+                        env.DEBUG_MODE = 'false'
+                    } else if (env.BRANCH_NAME == 'develop') {
+                        env.APP_ENVIRONMENT = 'development'
+                        env.DEBUG_MODE = 'true'
+                    }
+                }
+
+                echo "Application: ${env.APP_NAME}"
+                echo "Environment: ${env.APP_ENVIRONMENT}"
+                echo "Debug Mode: ${env.DEBUG_MODE}"
+            }
+        }
+
         stage('Build') {
             steps {
-                echo "Building Laravel application..."
-            }
-        }
-
-        stage('Development Pipeline') {
-            when {
-                branch 'develop'
-            }
-            steps {
-                echo "Running development-specific tasks"
-                echo "Environment: DEVELOPMENT"
-            }
-        }
-
-        stage('Production Pipeline') {
-            when {
-                branch 'main'
-            }
-            steps {
-                echo "Running production-specific tasks"
-                echo "Environment: PRODUCTION"
+                echo "Building ${env.APP_NAME}"
+                echo "Target environment: ${env.APP_ENVIRONMENT}"
             }
         }
 
