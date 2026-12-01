@@ -2,10 +2,6 @@
 pipeline {
     agent any
 
-    environment {
-        APP_NAME = 'Laravel Application'
-    }
-
     stages {
 
         stage('Checkout') {
@@ -14,28 +10,32 @@ pipeline {
             }
         }
 
-        stage('Configure Environment') {
+        stage('Build') {
             steps {
-                script {
-                    if (env.BRANCH_NAME == 'main') {
-                        env.APP_ENVIRONMENT = 'production'
-                        env.DEBUG_MODE = 'false'
-                    } else if (env.BRANCH_NAME == 'develop') {
-                        env.APP_ENVIRONMENT = 'development'
-                        env.DEBUG_MODE = 'true'
-                    }
-                }
-
-                echo "Application: ${env.APP_NAME}"
-                echo "Environment: ${env.APP_ENVIRONMENT}"
-                echo "Debug Mode: ${env.DEBUG_MODE}"
+                echo "Building Laravel application..."
+                sh 'echo "Build completed successfully"'
             }
         }
 
-        stage('Build') {
+        stage('Development Tests') {
+            when {
+                branch 'develop'
+            }
             steps {
-                echo "Building ${env.APP_NAME}"
-                echo "Target environment: ${env.APP_ENVIRONMENT}"
+                echo "Running development test suite..."
+                sh 'echo "Running development tests"'
+                sh 'echo "Development tests passed"'
+            }
+        }
+
+        stage('Production Tests') {
+            when {
+                branch 'main'
+            }
+            steps {
+                echo "Running production test suite..."
+                sh 'echo "Running full test suite"'
+                sh 'echo "Production tests passed"'
             }
         }
 
