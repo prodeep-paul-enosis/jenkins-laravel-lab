@@ -13,29 +13,35 @@ pipeline {
         stage('Build') {
             steps {
                 echo "Building Laravel application..."
-                sh 'echo "Build completed successfully"'
             }
         }
 
-        stage('Development Tests') {
+        stage('Test') {
+            steps {
+                echo "Running tests..."
+                sh 'echo "Tests passed"'
+            }
+        }
+
+        stage('Deploy Development') {
             when {
                 branch 'develop'
             }
             steps {
-                echo "Running development test suite..."
-                sh 'echo "Running development tests"'
-                sh 'echo "Development tests passed"'
+                echo "Deploying to DEVELOPMENT server..."
+                sh 'echo "Target: development.example.com"'
+                sh 'echo "Development deployment successful"'
             }
         }
 
-        stage('Production Tests') {
+        stage('Deploy Production') {
             when {
                 branch 'main'
             }
             steps {
-                echo "Running production test suite..."
-                sh 'echo "Running full test suite"'
-                sh 'echo "Production tests passed"'
+                echo "Deploying to PRODUCTION server..."
+                sh 'echo "Target: production.example.com"'
+                sh 'echo "Production deployment successful"'
             }
         }
 
